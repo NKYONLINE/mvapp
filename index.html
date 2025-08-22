@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advanced IMDb Search</title>
+  <link rel="preconnect" href="https://m.media-amazon.com" crossorigin>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">🎬</span>
+        <span class="brand-name">IMDb Advanced Search</span>
+      </div>
+      <nav class="header-actions">
+        <a href="https://www.imdb.com/" target="_blank" rel="noopener noreferrer" class="imdb-link">Visit IMDb</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container app-main">
+    <section class="search-section" aria-label="Search movies and shows">
+      <div class="search-bar">
+        <input id="searchInput" type="search" placeholder="Search movies, TV series..." autocomplete="off" aria-label="Search" />
+        <button id="cancelSearchBtn" class="btn ghost" title="Clear search" aria-label="Clear search">✖</button>
+        <button id="searchBtn" class="btn primary" aria-label="Search">Search</button>
+      </div>
+      <div id="searchHelp" class="help-text">Type 2+ characters to search. Uses IMDb public suggestion API.</div>
+    </section>
+
+    <section class="controls" aria-label="Filters and sorting">
+      <div class="control-group">
+        <label for="typeFilter">Type</label>
+        <select id="typeFilter">
+          <option value="all">All</option>
+          <option value="feature">Movie</option>
+          <option value="tvSeries">TV Series</option>
+          <option value="tvMiniSeries">TV Mini Series</option>
+          <option value="tvMovie">TV Movie</option>
+          <option value="tvEpisode">TV Episode</option>
+          <option value="tvSpecial">TV Special</option>
+          <option value="short">Short</option>
+          <option value="videoGame">Video Game</option>
+          <option value="video">Video</option>
+          <option value="podcastSeries">Podcast Series</option>
+        </select>
+      </div>
+
+      <div class="control-group year-range">
+        <label>Year</label>
+        <div class="year-inputs">
+          <input id="yearFrom" type="number" inputmode="numeric" placeholder="From" min="1870" max="2100" />
+          <span aria-hidden="true" class="range-sep">—</span>
+          <input id="yearTo" type="number" inputmode="numeric" placeholder="To" min="1870" max="2100" />
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label for="sortSelect">Sort</label>
+        <select id="sortSelect">
+          <option value="relevance">Relevance</option>
+          <option value="titleAsc">Title A–Z</option>
+          <option value="titleDesc">Title Z–A</option>
+          <option value="yearDesc">Year ↓</option>
+          <option value="yearAsc">Year ↑</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="pageSizeSelect">Per page</label>
+        <select id="pageSizeSelect">
+          <option value="12">12</option>
+          <option value="16">16</option>
+          <option value="20" selected>20</option>
+          <option value="24">24</option>
+          <option value="32">32</option>
+        </select>
+      </div>
+
+      <div class="control-group align-end">
+        <button id="clearFiltersBtn" class="btn ghost" aria-label="Clear filters">Clear</button>
+      </div>
+    </section>
+
+    <section class="status-row" aria-live="polite" aria-atomic="true">
+      <div id="statusText" class="status-text"></div>
+      <div id="errorText" class="error-text" role="alert" hidden></div>
+    </section>
+
+    <section class="grid-section" aria-label="Search results">
+      <div id="resultsGrid" class="grid"></div>
+    </section>
+
+    <section class="pagination-row" aria-label="Pagination">
+      <div class="pagination-controls">
+        <button id="prevPageBtn" class="btn ghost" disabled>Prev</button>
+        <div id="pageInfo" class="page-info">Page 0 of 0</div>
+        <button id="nextPageBtn" class="btn ghost" disabled>Next</button>
+      </div>
+      <div class="more-controls">
+        <button id="loadMoreBtn" class="btn secondary" disabled>Load more</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      <small>Data: IMDb public suggestion API. This is an unofficial demo viewer.</small>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
